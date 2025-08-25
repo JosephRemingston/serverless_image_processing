@@ -1,0 +1,9 @@
+# This is a placeholder for the component architecture diagram
+# You should create an actual PNG image here using a diagramming tool
+# 
+# The diagram should show:
+# - API Layer (Routes, Middleware, Controllers)
+# - Service Layer (Auth Service, Image Service, AI Service, Storage Service)
+# - External Services (AWS Services, MongoDB)
+# 
+# Export as PNG and replace this file

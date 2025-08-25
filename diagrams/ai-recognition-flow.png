@@ -1,0 +1,13 @@
+# This is a placeholder for the AI recognition flow diagram
+# You should create an actual PNG image here using a diagramming tool
+# 
+# The diagram should show the sequence:
+# 1. Client -> API: POST /api/rekognition/labels
+# 2. API -> S3: Fetch Image File
+# 3. S3 -> API: Return Image
+# 4. API -> Rekognition: Analyze Image
+# 5. Rekognition -> API: Return Labels & Confidence
+# 6. API -> MongoDB: Save Analysis Results
+# 7. API -> Client: Return AI Analysis Data
+# 
+# Export as PNG and replace this file

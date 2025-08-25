@@ -1,0 +1,14 @@
+# This is a placeholder for the byte array conversion flow diagram
+# You should create an actual PNG image here using a diagramming tool
+# 
+# The diagram should show the sequence:
+# 1. Client -> API: POST /api/image/convert-to-bytes
+# 2. API -> Multer: Handle File Upload
+# 3. Multer -> API: Return File Buffer
+# 4. API -> Sharp: Extract Metadata
+# 5. Sharp -> API: Return Metadata
+# 6. API -> Buffer: Convert to Byte Array
+# 7. Buffer -> API: Return Byte Array
+# 8. API -> Client: Return Byte Array + Metadata
+# 
+# Export as PNG and replace this file

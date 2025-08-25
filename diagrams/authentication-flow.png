@@ -1,0 +1,19 @@
+# This is a placeholder for the authentication flow diagram
+# You should create an actual PNG image here using a diagramming tool
+# 
+# The diagram should show the sequence:
+# 1. Client -> API: POST /api/auth/signup
+# 2. API -> Cognito: Create User Account
+# 3. Cognito -> Client: Send Verification Email
+# 4. Client -> API: POST /api/auth/confirm-user
+# 5. API -> Cognito: Confirm Registration
+# 6. API -> MongoDB: Create User Record
+# 7. API -> Client: Registration Success
+# 8. Client -> API: POST /api/auth/signin
+# 9. API -> Cognito: Authenticate User
+# 10. Cognito -> API: Return Access Tokens
+# 11. API -> MongoDB: Fetch User Data
+# 12. API -> JWT: Generate JWT Token
+# 13. API -> Client: Return JWT + User Data
+# 
+# Export as PNG and replace this file

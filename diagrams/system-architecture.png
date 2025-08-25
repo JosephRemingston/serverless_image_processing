@@ -1,0 +1,12 @@
+# This is a placeholder for the system architecture diagram
+# You should create an actual PNG image here using a diagramming tool
+# Recommended tools: Draw.io, Lucidchart, Figma, or Miro
+# 
+# The diagram should show:
+# - Client Layer (Web App, Mobile App, API Client)
+# - API Gateway Layer (Express.js API, Auth Middleware, CORS Handler)
+# - Business Logic Layer (Auth Controller, Image Controller, AI Controller, Media Controller)
+# - AWS Cloud Services (Cognito, S3, Rekognition, Secrets Manager)
+# - Data Layer (MongoDB, User Model, Image Model, AI Model)
+# 
+# Export as PNG and replace this file

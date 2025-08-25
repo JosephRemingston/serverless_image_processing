@@ -1,0 +1,18 @@
+# This is a placeholder for the image processing flow diagram
+# You should create an actual PNG image here using a diagramming tool
+# 
+# The diagram should show the sequence:
+# 1. Client -> API: GET /api/media/generate-signed-url
+# 2. API -> S3: Generate Pre-signed URL
+# 3. S3 -> API: Return URL
+# 4. API -> Client: Return Upload URL
+# 5. Client -> S3: Direct File Upload
+# 6. Client -> API: POST /api/image/process-image
+# 7. API -> S3: Fetch Original Image
+# 8. S3 -> API: Return Image
+# 9. API -> Sharp: Process Image (Resize/Compress)
+# 10. Sharp -> API: Return Processed Image
+# 11. API -> MongoDB: Save Processing Record
+# 12. API -> Client: Return Processed Image
+# 
+# Export as PNG and replace this file

@@ -1,0 +1,9 @@
+# This is a placeholder for the database schema diagram
+# You should create an actual PNG image here using a diagramming tool
+# 
+# The diagram should show:
+# - User Collection (ObjectId _id, username, email, cognitoUserId, createdAt, updatedAt)
+# - AI Recognition Collection (ObjectId _id, userId FK, imageName, labels array, createdAt)
+# - Relationship: USER ||--o{ AI_RECOGNITION : "has many"
+# 
+# Export as PNG and replace this file
