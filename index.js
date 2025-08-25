@@ -14,10 +14,7 @@ var app = express();
 
 // CORS configuration
 const corsOptions = {
-    origin: 'https://serverless-image-processing-fronten-ten.vercel.app', // Replace with your frontend domain in production
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'Access-Control-Allow-Origin'],
-    credentials: true
+    origin: "*"
 };
 
 app.use(cors(corsOptions));
