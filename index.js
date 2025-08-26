@@ -9,7 +9,6 @@ const authRouter = require('./routes/auth.routes.js');
 const userRouter = require('./routes/user.routes.js');
 const imageRoutes = require('./routes/image.routes.js');
 var rekognitionRoutes = require("./routes/aiRecognition.routes.js");
-const getSecrets = require("./utils/aws-secrets.js");
 var app = express();
 
 // CORS configuration
@@ -19,13 +18,6 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-var secrets = getSecrets();
-AWS.config.update({
-    accessKeyId : secrets.AWS_ACCESSKEY,
-    secretAccessKey : secrets.AWS_SECRETACCESSKEY,
-    region : "ap-south-1"
-});
-var cognito = new AWS.CognitoIdentityServiceProvider({ region: "ap-south-1" });
 app.use(bodyParser.json());
 
 var PORT = 8000 ;
@@ -42,16 +34,10 @@ app.use('/api/image', imageRoutes);
 app.use("/api/rekognition" , rekognitionRoutes);
 
 // Connect to MongoDB before starting the server
-const startServer = async () => {
-    try {
-        await connectDB();
-        app.listen(PORT, () => {
-            console.log(`Server is running on port ${PORT}`);
-        });
-    } catch (error) {
-        console.error('Failed to start server:', error);
-        process.exit(1);
-    }
-};
+connectDB().then(() => {
+    console.log(`Server is running on port ${PORT}`);
+}).catch(err => {
+    console.error('Failed to connect to MongoDB', err);
+});
 
-startServer();
+module.exports = app;
