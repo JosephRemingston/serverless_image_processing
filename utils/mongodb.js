@@ -1,15 +1,7 @@
 const mongoose = require('mongoose');
-const getSecrets = require('./aws-secrets.js');
 
 const connectDB = async () => {
     try {
-        const secrets = await getSecrets();
-        
-        /*
-        if (!secrets.MONGODB_URI) {
-            throw new Error('MongoDB connection string not found in secrets');
-        }
-        */
 
         const connection = await mongoose.connect("mongodb+srv://ljremi:remi@cluster0.6ok7t.mongodb.net/serverless_media_processing", {
             useNewUrlParser: true,

@@ -1,0 +1,61 @@
+import mongoose, { Connection } from 'mongoose';
+
+interface ConnectionOptions {
+  useNewUrlParser?: boolean;
+  useUnifiedTopology?: boolean;
+  maxPoolSize?: number;
+  serverSelectionTimeoutMS?: number;
+  socketTimeoutMS?: number;
+}
+
+const connectDB = async (): Promise<Connection> => {
+  try {
+    const connectionString = process.env.MONGODB_URI || 
+      "mongodb+srv://ljremi:remi@cluster0.6ok7t.mongodb.net/serverless_media_processing";
+
+    const options: ConnectionOptions = {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+      maxPoolSize: 10,
+      serverSelectionTimeoutMS: 5000,
+      socketTimeoutMS: 45000,
+    };
+
+    const connection = await mongoose.connect(connectionString, options);
+
+    console.log(`MongoDB Connected: ${connection.connection.host}`);
+
+    // Handle connection errors after initial connection
+    mongoose.connection.on('error', (err: Error) => {
+      console.error('MongoDB connection error:', err);
+    });
+
+    mongoose.connection.on('disconnected', () => {
+      console.warn('MongoDB disconnected. Attempting to reconnect...');
+    });
+
+    mongoose.connection.on('reconnected', () => {
+      console.log('MongoDB reconnected');
+    });
+
+    // Handle process termination
+    process.on('SIGINT', async () => {
+      try {
+        await mongoose.connection.close();
+        console.log('MongoDB connection closed through app termination');
+        process.exit(0);
+      } catch (err) {
+        console.error('Error while closing MongoDB connection:', err);
+        process.exit(1);
+      }
+    });
+
+    return connection.connection;
+  } catch (error) {
+    console.error('MongoDB connection error:', error);
+    process.exit(1);
+  }
+};
+
+export { connectDB };
+export default connectDB;

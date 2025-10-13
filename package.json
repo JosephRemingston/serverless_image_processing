@@ -8,21 +8,22 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon index.js",
-    "start": "nodemon -r dotenv/config index.js",
+    "start": "node -r dotenv/config index.js",
     "test": "jest"
   },
   "dependencies": {
     "@aws-sdk/client-secrets-manager": "^3.844.0",
+    "@vendia/serverless-express": "^4.12.6",
     "aws-sdk": "^2.1692.0",
     "axios": "^1.10.0",
     "body-parser": "^2.2.0",
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
     "express": "^5.1.0",
+    "jimp": "^1.6.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.16.1",
     "multer": "^2.0.1",
-    "sharp": "^0.34.3",
     "uuid": "^11.1.0"
   },
   "devDependencies": {

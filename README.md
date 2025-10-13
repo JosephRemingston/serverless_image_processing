@@ -1,13 +1,79 @@
-# Serverless Media Processing API
+# Serverless Media Processing
 
-## 📋 Table of Contents
-1. [Project Overview](#project-overview)
-2. [System Architecture](#system-architecture)
-3. [Data Flow Diagrams](#data-flow-diagrams)
+A cloud-native solution leveraging AWS services for secure user authentication and efficient image processing with AI-powered analysis capabilities.
+
+## Table of Contents
+1. [Features](#features)
+2. [System Design](#system-design)
+3. [Architecture](#architecture)
 4. [API Documentation](#api-documentation)
-5. [Database Schema](#database-schema)
-6. [Security Features](#security-features)
-7. [Deployment Guide](#deployment-guide)
+5. [Deployment](#deployment)
+6. [Local Development](#local-development)
+
+## Features
+
+• Secure user authentication with AWS Cognito  
+• Image processing with automatic optimization  
+• AI-powered image analysis using AWS Rekognition  
+• Scalable data storage with MongoDB  
+• RESTful API with Express.js
+
+## System Design
+
+### System Architecture
+```mermaid
+flowchart TD
+    subgraph Client["Client Applications"]
+        Web["Web Application"]
+        Mobile["Mobile Apps"]
+    end
+
+    subgraph AWS["AWS Cloud Services"]
+        direction TB
+        APIG["API Gateway"]
+        
+        subgraph Compute["Compute Layer"]
+            Lambda["Lambda Function"]
+            Express["Express.js API"]
+        end
+        
+        subgraph Auth["Authentication"]
+            Cognito["AWS Cognito"]
+            JWT["JWT Service"]
+        end
+        
+        subgraph Storage["Storage Layer"]
+            S3["AWS S3"]
+            MongoDB[(MongoDB Atlas)]
+        end
+        
+        subgraph AI["AI Services"]
+            Rekog["AWS Rekognition"]
+        end
+        
+        subgraph Security["Security Layer"]
+            Secrets["AWS Secrets Manager"]
+            IAM["IAM Roles/Policies"]
+        end
+    end
+
+    Client --> |HTTPS| APIG
+    APIG --> |Proxy| Lambda
+    Lambda --> |Hosts| Express
+    
+    Express --> |User Auth| Auth
+    Express --> |Image Storage| S3
+    Express --> |Data Storage| MongoDB
+    Express --> |Image Analysis| Rekog
+    Express --> |Secrets| Security
+    
+    style Client fill:#f9f,stroke:#333,stroke-width:2px
+    style AWS fill:#ff9,stroke:#333,stroke-width:2px
+    style Auth fill:#9f9,stroke:#333,stroke-width:2px
+    style Storage fill:#99f,stroke:#333,stroke-width:2px
+    style AI fill:#f99,stroke:#333,stroke-width:2px
+    style Security fill:#9ff,stroke:#333,stroke-width:2px
+```
 8. [Development Setup](#development-setup)
 
 ## 🎯 Project Overview
@@ -60,77 +126,6 @@ The **Serverless Media Processing API** is a cloud-native application that provi
 - **Efficient Storage:** MongoDB for fast data retrieval
 - **Caching Strategy:** Intelligent response caching
 
-## 🏗️ System Architecture
-
-### **High-Level Architecture Diagram**
-
-![System Architecture](diagrams/system-architecture.png)
-
-*Complete system architecture showing all layers and components*
-
-### **Component Architecture**
-
-![Component Architecture](diagrams/component-architecture.png)
-
-*Detailed component relationships and service layer architecture*
-
-## 🔄 Data Flow Diagrams
-
-### **1. User Authentication Flow**
-
-![Authentication Flow](diagrams/authentication-flow.png)
-
-*Complete user registration and authentication process flow*
-
-### **2. Image Processing Flow**
-
-![Image Processing Flow](diagrams/image-processing-flow.png)
-
-*Complete image upload and processing workflow*
-
-### **3. AI Recognition Flow**
-
-![AI Recognition Flow](diagrams/ai-recognition-flow.png)
-
-*AI-powered image analysis and label detection workflow*
-
-### **4. Byte Array Conversion Flow**
-
-![Byte Array Flow](diagrams/byte-array-flow.png)
-
-*Image to byte array conversion process*
-
-### **5. Error Handling Flow**
-
-![Error Handling Flow](diagrams/error-handling-flow.png)
-
-*Comprehensive error handling and validation process*
-
----
-
-## 📸 **Creating Visual Diagrams**
-
-For better visual representation, you can create proper diagrams using:
-
-### **Recommended Tools:**
-1. **Draw.io** (diagrams.net) - Free online diagram tool
-2. **Lucidchart** - Professional diagramming
-3. **Figma** - Design and diagramming
-4. **Miro** - Collaborative whiteboarding
-5. **Visio** - Microsoft diagramming tool
-
-### **Diagram Types to Create:**
-- **System Architecture** - High-level component overview
-- **Data Flow Diagrams** - Request/response flows
-- **Database Schema** - Entity relationship diagrams
-- **API Flow** - Endpoint interaction flows
-- **Deployment Architecture** - Infrastructure diagrams
-
-### **Export Options:**
-- PNG/JPEG for documentation
-- SVG for web display
-- PDF for printing
-- Embed in README using: `![Diagram](path/to/diagram.png)`
 
 ## 📚 API Documentation
 
